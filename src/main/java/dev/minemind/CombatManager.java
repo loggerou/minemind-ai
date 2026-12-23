@@ -8,6 +8,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.item.component.SwingAnimation;
 
 import java.util.Comparator;
 import java.util.List;
@@ -50,7 +51,7 @@ public final class CombatManager {
         boolean ready = p.getAttackStrengthScale(0f) >= 0.95f;
         if (d <= 3.0 && ready) {
             mc.gameMode.attack(p, e);
-            p.swing(InteractionHand.MAIN_HAND);
+            pp.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
             Stats.get().attacks++;
         }
         boolean back = creeper && (d < 3 || !ready && d < 6) && safe(p.getDirection().getOpposite());
