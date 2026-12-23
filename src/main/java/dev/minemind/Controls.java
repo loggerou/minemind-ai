@@ -6,6 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.item.component.SwingAnimation;
 
 /** The only place that moves the player, aims and breaks blocks. Uses normal client input paths. */
 public final class Controls {
@@ -47,7 +48,7 @@ public final class Controls {
         } else {
             mc.gameMode.continueDestroyBlock(pos, face);
         }
-        mc.player.swing(InteractionHand.MAIN_HAND);
+        p.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, true);
     }
 
     public static void stopMining() {
