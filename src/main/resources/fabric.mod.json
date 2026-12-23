@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "minemind",
+  "version": "${version}",
+  "name": "MineMind AI",
+  "description": "Client-side autonomous miner. Use only where the server rules allow automation.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.minemind.MineMindClient"] },
+  "mixins": ["minemind.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
